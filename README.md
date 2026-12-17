@@ -6,10 +6,10 @@ Sitio: https://carloxmd.github.io/
 
 | Aplicativo | Repositorio |
 |---|---|
-| Cabida Express | [calc-predio](https://github.com/carloxmd/calc-predio) |
-| Manzana Clara | [rne-hhuu](https://github.com/carloxmd/rne-hhuu) |
-| Sube Suave | [rne-rampas](https://github.com/carloxmd/rne-rampas) |
-| Escala Real | [calculadora-escala](https://github.com/carloxmd/calculadora-escala) |
+| Cabida Arquitectónica | [calc-predio](https://github.com/carloxmd/calc-predio) |
+| Cabida Urbana | [rne-hhuu](https://github.com/carloxmd/rne-hhuu) |
+| Calculadora de Pendientes | [rne-rampas](https://github.com/carloxmd/rne-rampas) |
+| Calculadora de Escalas | [calculadora-escala](https://github.com/carloxmd/calculadora-escala) |
 
 ## Agregar un aplicativo
 En `index.html`, añade un objeto al arreglo `apps` (id del repositorio, nombre, subtítulo, descripción, normas) y guarda su captura en `img/<id>.jpg`.
