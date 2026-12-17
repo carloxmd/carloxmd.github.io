@@ -198,7 +198,7 @@ $('aplicativos').innerHTML = apps.map(a => `
       </a>
       <div>
         <div class="kind">${a.kind}</div>
-        <h2>${a.name}</h2>
+        <h2>${a.name.replace(/^Calculadora de /, "Calculadora de<br>")}</h2>
         <div class="sub">${a.title}</div>
         <p>${a.desc}</p>
         <ul class="does">${a.does.map(d => `<li>${d}</li>`).join('')}</ul>
