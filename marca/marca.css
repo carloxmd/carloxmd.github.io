@@ -22,6 +22,16 @@
   --mc-pad:clamp(18px,4vw,48px);
   --mc-bar-h:64px;
 }
+/* Modo oscuro: solo actúa en las apps que declaran color-scheme: light dark */
+@supports (color:light-dark(#000,#fff)){
+  :root{
+    --mc-bg:light-dark(#f5f4ef,#141b18);
+    --mc-ink:light-dark(#243d35,#e6ece7);
+    --mc-soft:light-dark(#55665f,#a9b7af);
+    --mc-line:light-dark(#dcdcd2,#2c3732);
+    --mc-sage:light-dark(#e3eae1,#1c2722);
+  }
+}
 
 html{scroll-padding-top:calc(var(--mc-bar-h) + 16px)}
 
@@ -57,6 +67,7 @@ html{scroll-padding-top:calc(var(--mc-bar-h) + 16px)}
 .mc-foot-id{color:var(--mc-ink)}
 .mc-foot-id b{font-size:16px;font-weight:700}
 .mc-foot-id span{display:block}
+.mc-foot-notes p+p{margin-top:8px}
 .mc-foot-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:16px;border-top:1px solid var(--mc-line)}
 
 @media (max-width:640px){

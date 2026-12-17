@@ -36,7 +36,10 @@ Cuando cambie este archivo, sube el número de `?v=` en cada app para evitar la 
 <footer class="mc-foot">
   <div class="mc-wrap">
     <p class="mc-foot-id"><b>nombre.</b> <span>Del X a la Y.</span></p>
-    <p>Aviso de uso referencial de la norma.</p>
+    <div class="mc-foot-notes">
+      <p>Aviso de uso referencial de la norma.</p>
+      <p>Fuentes u otras notas (opcional).</p>
+    </div>
     <p class="mc-foot-meta">
       <span>MSc. Arq. Carlos Morales Dávila</span>
       <a href="https://github.com/carloxmd/REPO">Código en GitHub</a>
