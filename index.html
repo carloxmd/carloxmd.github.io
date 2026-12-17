@@ -47,13 +47,14 @@ header nav a:hover{color:var(--ink)}
 
 /* aplicativos */
 .app{border-bottom:1px solid var(--line)}
-.app .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(48px,7vw,96px)}
+.app:nth-child(even) .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .app:nth-child(even) .shot{order:2}
-.shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 50px -30px rgba(20,40,30,.5)}
+.shot{display:block;margin-top:32px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 50px -30px rgba(20,40,30,.5)}
 .shot img{display:block;width:100%;height:auto;transition:transform .5s ease}
 .shot:hover img{transform:scale(1.02)}
 .kind{font-size:14px;color:var(--acc);font-weight:500}
-.app h2{margin:8px 0 0;font-size:clamp(32px,3.6vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.015em}
+.app h2{margin:8px 0 0;font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.015em}
 .sub{margin-top:6px;font-size:clamp(20px,2vw,26px);line-height:1.2;color:var(--soft)}
 .app p{margin:18px 0 0;color:var(--soft);max-width:34em}
 .does{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -80,7 +81,9 @@ footer .wrap{padding-block:22px}
 
 @media (max-width:860px){
   .hero .wrap,.app .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .app:nth-child(even) .wrap{grid-template-columns:minmax(0,1fr)}
   .app:nth-child(even) .shot{order:0}
+  .shot{margin-top:0}
   header nav{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -92,7 +95,7 @@ footer .wrap{padding-block:22px}
   <div class="wrap">
     <a class="brand" href="#inicio">Caja de herramientas urbano-arquitectónicas</a>
     <nav>
-      <a href="#aplicativos">Aplicativos</a>
+      <a href="#indice">Aplicativos</a>
       <a href="#autor">Autor</a>
       <a href="https://github.com/carloxmd" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -110,7 +113,7 @@ footer .wrap{padding-block:22px}
     </div>
   </section>
 
-  <nav class="index" aria-label="Aplicativos">
+  <nav class="index" id="indice" aria-label="Aplicativos">
     <div class="wrap" id="index"></div>
   </nav>
 
