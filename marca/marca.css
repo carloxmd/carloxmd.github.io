@@ -1,0 +1,84 @@
+/*!
+ * marca.css · v1.0
+ * Identidad visual común de los aplicativos de carloxmd.github.io
+ * Cabecera fija, portada y pie iguales en todas las apps.
+ *
+ * Uso: <link rel="stylesheet" href="https://carloxmd.github.io/marca/marca.css?v=1">
+ * Todas las clases llevan el prefijo mc- para no chocar con los estilos propios de cada app.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap");
+
+:root{
+  --mc-bg:#f5f4ef;
+  --mc-ink:#243d35;
+  --mc-soft:#55665f;
+  --mc-line:#dcdcd2;
+  --mc-sage:#e3eae1;
+  --mc-deep:#1f3a2e;
+  --mc-on-deep:#eef2ec;
+  --mc-sans:"Inter Tight",Arial,Helvetica,sans-serif;
+  --mc-serif:"Newsreader",Georgia,serif;
+  --mc-max:1240px;
+  --mc-pad:clamp(18px,4vw,48px);
+  --mc-bar-h:64px;
+}
+/* Modo oscuro: solo actúa en las apps que declaran color-scheme: light dark */
+@supports (color:light-dark(#000,#fff)){
+  :root{
+    --mc-bg:light-dark(#f5f4ef,#141b18);
+    --mc-ink:light-dark(#243d35,#e6ece7);
+    --mc-soft:light-dark(#55665f,#a9b7af);
+    --mc-line:light-dark(#dcdcd2,#2c3732);
+    --mc-sage:light-dark(#e3eae1,#1c2722);
+  }
+}
+
+html{scroll-padding-top:calc(var(--mc-bar-h) + 16px)}
+
+/* Contenedor único: mismo ancho en todas las apps */
+.mc-wrap{max-width:var(--mc-max);margin-inline:auto;padding-inline:var(--mc-pad);box-sizing:border-box;width:100%}
+
+/* ---------- Cabecera fija ---------- */
+.mc-bar{position:sticky;top:0;z-index:50;height:var(--mc-bar-h);background:color-mix(in srgb,var(--mc-bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--mc-line);font-family:var(--mc-sans);color:var(--mc-ink)}
+.mc-bar *{box-sizing:border-box}
+.mc-bar .mc-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%}
+.mc-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;line-height:1}
+.mc-logo{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1.5px solid currentColor;border-radius:50%;font-size:18px;font-style:normal;line-height:1}
+.mc-logo svg{display:block;width:22px;height:22px}
+.mc-name{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.mc-ver{font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:6px;background:var(--mc-sage);color:var(--mc-ink);letter-spacing:.02em}
+.mc-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid var(--mc-ink);border-radius:8px;text-decoration:none;color:var(--mc-ink);font-size:14px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+.mc-back:hover{background:var(--mc-deep);border-color:var(--mc-deep);color:var(--mc-on-deep)}
+.mc-back:focus-visible,.mc-brand:focus-visible,.mc-foot a:focus-visible{outline:2px solid var(--mc-ink);outline-offset:3px}
+.mc-back .mc-short{display:none}
+
+/* ---------- Portada ---------- */
+.mc-hero{padding-block:56px 40px;font-family:var(--mc-sans);color:var(--mc-ink)}
+.mc-eyebrow{margin:0 0 20px;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.mc-title{margin:0 0 20px;font-family:var(--mc-sans);font-size:clamp(40px,7vw,72px);line-height:1.03;font-weight:500;letter-spacing:-.03em}
+.mc-title em{font-family:var(--mc-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mc-lead{margin:0;max-width:40em;font-size:17px;line-height:1.55;color:var(--mc-soft)}
+
+/* ---------- Pie ---------- */
+.mc-foot{margin-top:72px;border-top:1px solid var(--mc-line);font-family:var(--mc-sans);color:var(--mc-soft);font-size:13px;line-height:1.6}
+.mc-foot .mc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;padding-block:28px 44px}
+.mc-foot p{margin:0}
+.mc-foot a{color:var(--mc-ink)}
+.mc-foot-id{color:var(--mc-ink)}
+.mc-foot-id b{font-size:16px;font-weight:700}
+.mc-foot-id span{display:block}
+.mc-foot-notes p+p{margin-top:8px}
+.mc-foot-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:16px;border-top:1px solid var(--mc-line)}
+
+@media (max-width:640px){
+  .mc-back .mc-long{display:none}
+  .mc-back .mc-short{display:inline}
+  .mc-back{padding:0 12px}
+  .mc-name{font-size:20px}
+  .mc-hero{padding-block:40px 28px}
+  .mc-foot .mc-wrap{grid-template-columns:1fr}
+}
+@media print{
+  .mc-bar{position:static;backdrop-filter:none;background:none}
+  .mc-back{display:none}
+}
