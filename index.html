@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicativos — Carlos Morales Dávila</title>
+<meta name="claude:search" content="Vitrina editorial de aplicativos web para arquitectura y urbanismo. Una portada con titular grande y un collage de capturas, seguida de filas alternadas con la captura de cada herramienta, su descripción, la normativa que aplica y botones para abrirla o ver el código. Tonos crema y verde oscuro, titulares con cursiva serif, al estilo de una revista o la página de trabajos de un estudio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f4ef,#141b18);--ink:light-dark(#243d35,#e6ece7);--soft:light-dark(#55665f,#a9b7af);
+  --line:light-dark(#dcdcd2,#2c3732);--sage:light-dark(#e3eae1,#1c2722);--deep:#1f3a2e;--onDeep:#eef2ec;
+  --acc:light-dark(#b0642c,#e3a06a);--card:light-dark(#fff,#1a2320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
+
+/* barra */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px}
+header nav{display:flex;gap:22px;font-size:15px}
+header nav a{text-decoration:none;color:var(--soft)}
+header nav a:hover{color:var(--ink)}
+
+/* portada */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,8vw,104px)}
+.hero h1{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.02;font-weight:500;letter-spacing:-.02em}
+.hero p{margin:24px 0 0;font-size:18px;color:var(--soft);max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:30px;line-height:1.1;font-weight:500}
+.facts span{font-size:14px;color:var(--soft)}
+.stack{position:relative;aspect-ratio:1.18}
+.stack img{position:absolute;width:64%;border-radius:10px;box-shadow:0 18px 40px -18px rgba(20,40,30,.45);border:1px solid var(--line);background:var(--card)}
+.stack img:nth-child(1){left:0;top:4%}
+.stack img:nth-child(2){right:0;top:0}
+.stack img:nth-child(3){left:10%;bottom:0}
+.stack img:nth-child(4){right:4%;bottom:6%}
+
+/* índice */
+.index{background:var(--sage)}
+.index .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:18px;font-size:15px}
+.index a{text-decoration:none;color:var(--soft)}
+.index a:hover{color:var(--ink)}
+.index strong{font-weight:600;margin-right:6px}
+
+/* aplicativos */
+.app{border-bottom:1px solid var(--line)}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.app:nth-child(even) .shot{order:2}
+.shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 50px -30px rgba(20,40,30,.5)}
+.shot img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.02)}
+.kind{font-size:14px;color:var(--acc);font-weight:500}
+.app h2{margin:8px 0 0;font-size:clamp(32px,3.6vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.015em}
+.sub{margin-top:6px;font-size:clamp(20px,2vw,26px);line-height:1.2;color:var(--soft)}
+.app p{margin:18px 0 0;color:var(--soft);max-width:34em}
+.does{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.does li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.norms{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.norms span{font-size:13px;padding:4px 11px;border-radius:20px;background:var(--sage)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px;border:1.5px solid var(--ink)}
+.btn.main{background:var(--deep);border-color:var(--deep);color:var(--onDeep)}
+.btn.main:hover{background:#2c5040}
+.btn:not(.main):hover{background:var(--sage)}
+
+/* autor */
+.about{background:var(--deep);color:var(--onDeep)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-block:clamp(56px,8vw,104px);align-items:end}
+.about h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.015em}
+.about p{margin:0;color:#c6d3cb;font-size:17px}
+.ast{font-size:.5em;vertical-align:super;line-height:0;margin-left:2px;color:#c6d3cb}
+.about .note{margin-top:22px;font-size:13px;color:#9fb3a8;max-width:36em}
+.about .btns a{border-color:#eef2ec;color:#eef2ec}
+.about .btns a:hover{background:rgba(255,255,255,.1)}
+footer{background:var(--deep);color:#9fb3a8;font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{padding-block:22px}
+
+@media (max-width:860px){
+  .hero .wrap,.app .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .app:nth-child(even) .shot{order:0}
+  .stack{aspect-ratio:1.3}
+  header nav{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio">MSc. Arq. Carlos Morales Dávila</a>
+    <nav>
+      <a href="#aplicativos">Aplicativos</a>
+      <a href="#autor">Autor</a>
+      <a href="https://github.com/carloxmd">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <h1>Herramientas para pasar de la norma a la <em>ciudad.</em></h1>
+        <p>Aplicativos web libres que hacen el cálculo urbanístico y edificatorio cotidiano: parámetros de un predio, aportes de una habilitación, rampas según el RNE y escalas de dibujo. Sin instalar nada, desde el navegador.</p>
+        <div class="facts" id="facts"></div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <nav class="index" aria-label="Aplicativos">
+    <div class="wrap" id="index"></div>
+  </nav>
+
+  <div id="aplicativos"></div>
+
+  <section class="about" id="autor">
+    <div class="wrap">
+      <h2>Arquitecto urbanista que programa<sup class="ast">*</sup> sus propias <em>herramientas.</em></h2>
+      <div>
+        <p>Carlos Morales Dávila trabaja en planificación, diseño y gestión urbana desde Lima, Perú. Estos aplicativos nacen de la práctica cotidiana: cálculos que se repiten en cada proyecto y que merecen hacerse rápido y bien.</p>
+        <div class="btns">
+          <a class="btn" href="https://github.com/carloxmd">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/carlosemd">LinkedIn</a>
+        </div>
+        <p class="note">* Programación desarrollada con apoyo de inteligencia artificial.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Carlos Morales Dávila · Lima, Perú · Código abierto en github.com/carloxmd</div></footer>
+
+<script>
+{
+const apps = [
+  {
+    id: 'calc-predio', name: 'Cabida Express', short: 'predio',
+    kind: 'Normativa urbana · edificación',
+    title: 'Parámetros y cabida del <em>predio.</em>',
+    desc: 'La memoria de cálculo de un predio residencial, comercial o mixto: ingresa la zonificación y el terreno, y obtén lo que se puede construir.',
+    does: ['Área edificable, altura y habitantes máximos', 'Cabida estimada de departamentos y estacionamientos', 'Validación de densidad y coeficiente de edificación', 'Ficha PDF lista para compartir'],
+    norms: ['Parámetros urbanísticos', 'Uso residencial, comercial y mixto'],
+    img: 'img/calc-predio.jpg'
+  },
+  {
+    id: 'rne-hhuu', name: 'Manzana Clara', short: 'hhuu',
+    kind: 'Normativa urbana · habilitación',
+    title: 'Del cuadro de áreas a la <em>ciudad habitable.</em>',
+    desc: 'Revisa una habilitación urbana residencial a partir de su cuadro de áreas y mide qué ciudad produce.',
+    does: ['Aportes reglamentarios y redención en dinero', 'Verificación de lotes y manzanas', 'Densidad, edificabilidad y espacio público por habitante'],
+    norms: ['RNE TH.010', 'RNE GH.020', 'Ley 31313'],
+    img: 'img/rne-hhuu.jpg'
+  },
+  {
+    id: 'rne-rampas', name: 'Sube Suave', short: 'rampa',
+    kind: 'Diseño · accesibilidad',
+    title: 'Del desnivel a la <em>rampa.</em>',
+    desc: 'Calcula la longitud que necesita una rampa o verifica si la tuya cumple, con el perfil dibujado al instante.',
+    does: ['Rampas peatonales y de acceso a estacionamientos', 'Modo diseño y modo verificación', 'Pendiente simple entre dos puntos'],
+    norms: ['RNE A.120', 'RNE A.010'],
+    img: 'img/rne-rampas.jpg'
+  },
+  {
+    id: 'calculadora-escala', name: 'Escala Real', short: 'escala',
+    kind: 'Representación · cartografía',
+    title: 'Del territorio al <em>papel.</em>',
+    desc: 'Convierte medidas entre realidad y plano, y encuentra la escala adecuada para cada dimensión del proyecto.',
+    does: ['Conversión real ↔ plano en cualquier escala 1:n', 'Búsqueda de la escala que cabe en tu lámina', 'Escalas de objeto, arquitectura, urbanismo y territorio'],
+    norms: ['Escalas métricas'],
+    img: 'img/calculadora-escala.jpg'
+  }
+];
+
+const site = id => `https://carloxmd.github.io/${id}/`;
+const repo = id => `https://github.com/carloxmd/${id}`;
+const $ = id => document.getElementById(id);
+
+$('facts').innerHTML = [
+  [apps.length, 'aplicativos en línea'],
+  ['RNE', 'y Ley 31313 como base'],
+  ['Libre', 'uso y código abierto']
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+$('stack').innerHTML = apps.map(a => `<img src="${a.img}" alt="">`).join('');
+
+$('index').innerHTML = '<strong>Aplicativos</strong>' +
+  apps.map(a => `<a href="#${a.id}">${a.name}</a>`).join('');
+
+$('aplicativos').innerHTML = apps.map(a => `
+  <section class="app" id="${a.id}">
+    <div class="wrap">
+      <a class="shot" href="${site(a.id)}" aria-label="Abrir aplicativo">
+        <img src="${a.img}" alt="Captura de ${a.name}" loading="lazy" width="799" height="609">
+      </a>
+      <div>
+        <div class="kind">${a.kind}</div>
+        <h2>${a.name}</h2>
+        <div class="sub">${a.title}</div>
+        <p>${a.desc}</p>
+        <ul class="does">${a.does.map(d => `<li>${d}</li>`).join('')}</ul>
+        <div class="norms">${a.norms.map(n => `<span>${n}</span>`).join('')}</div>
+        <div class="btns">
+          <a class="btn main" href="${site(a.id)}">Abrir aplicativo ↗</a>
+          <a class="btn" href="${repo(a.id)}">Ver código</a>
+        </div>
+      </div>
+    </div>
+  </section>`).join('');
+}
+</script>
+</body>
+</html>
