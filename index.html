@@ -107,7 +107,7 @@ footer .wrap{padding-block:22px}
     <div class="wrap">
       <h1>Herramientas para pasar de la norma a la <em>ciudad.</em></h1>
       <div>
-        <p>Aplicativos web libres que hacen el cálculo urbanístico y edificatorio cotidiano: parámetros de un predio, aportes de una habilitación, rampas según el RNE y escalas de dibujo. Sin instalar nada, desde el navegador.</p>
+        <p>Aplicativos web libres que hacen el cálculo urbanístico y edificatorio cotidiano: parámetros de un predio, aportes de una habilitación, rampas según el RNE, escalas de dibujo y conversión de coordenadas. Sin instalar nada, desde el navegador.</p>
         <div class="facts" id="facts"></div>
       </div>
     </div>
@@ -174,6 +174,15 @@ const apps = [
     does: ['Conversión real ↔ plano en cualquier escala 1:n', 'Búsqueda de la escala que cabe en tu lámina', 'Escalas de objeto, arquitectura, urbanismo y territorio'],
     norms: ['Escalas métricas'],
     img: 'img/calculadora-escala.jpg'
+  },
+  {
+    id: 'conversor-coordenadas', name: 'Conversor de Coordenadas', short: 'coord',
+    kind: 'Georreferenciación · cartografía',
+    title: 'Del PSAD56 al <em>WGS84.</em>',
+    desc: 'Convierte coordenadas UTM y geográficas entre WGS84 y PSAD56 en las zonas 17S, 18S y 19S del Perú, un punto a la vez o capas completas.',
+    does: ['Un punto en los dos datums y los dos sistemas, con factor de escala y convergencia', 'Lotes y archivos CSV, GeoJSON, Shapefile y GeoPackage', 'Exporta CSV, KML, GeoJSON, SHP y GPKG', 'Ficha PDF del punto o del lote'],
+    norms: ['EPSG:1208', 'WGS84 · PSAD56', 'Zonas 17S–19S'],
+    img: 'img/conversor-coordenadas.jpg'
   }
 ];
 
@@ -198,7 +207,7 @@ $('aplicativos').innerHTML = apps.map(a => `
       </a>
       <div>
         <div class="kind">${a.kind}</div>
-        <h2>${a.name.replace(/^Calculadora de /, "Calculadora de<br>")}</h2>
+        <h2>${a.name.replace(/^(Calculadora|Conversor) de /, "$1 de<br>")}</h2>
         <div class="sub">${a.title}</div>
         <p>${a.desc}</p>
         <ul class="does">${a.does.map(d => `<li>${d}</li>`).join('')}</ul>
