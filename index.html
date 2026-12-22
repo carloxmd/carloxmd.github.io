@@ -276,7 +276,7 @@ const apps = [
     kind: 'Normativa urbana · edificación',
     title: 'Del lote a la <em>cabida.</em>',
     desc: 'La memoria de cálculo de un predio residencial, comercial o mixto: ingresa la zonificación y el terreno, y obtén lo que se puede construir.',
-    does: ['Área edificable, altura y habitantes máximos', 'Cabida estimada de departamentos y estacionamientos', 'Validación de densidad y coeficiente de edificación', 'Ficha PDF lista para compartir'],
+    does: ['Área edificable, altura y habitantes máximos', 'Cabida estimada de departamentos y estacionamientos', 'Validación de densidad y coeficiente de edificación', 'Área vendible, eficiencia y reparto de áreas', 'Ficha PDF lista para compartir'],
     norms: ['Parámetros urbanísticos', 'Uso residencial, comercial y mixto'],
     img: 'img/calc-predio.jpg'
   },
@@ -336,7 +336,9 @@ const groups = [
 // Agradecimientos: solo personas que marcaron la casilla de mención y cuyo aporte se implementó.
 // Formato: { nombre: 'M. Quispe', tipo: 'Idea' | 'Error', fecha: 'dic 2026', app: 'rne-rampas', texto: 'Frase breve.' }
 // `anonimos` suma los aportes implementados sin permiso de mención. Si todo está vacío, el bloque no se muestra.
-const gracias = [];
+const gracias = [
+  { nombre: 'D. Oshiro', tipo: 'Idea', fecha: 'dic 2026', app: 'calc-predio', texto: 'Ratio de área vendible/techada con su barra de reparto de áreas.' }
+];
 const anonimos = 0;
 
 // Clave pública de Web3Forms (web3forms.com). Mientras esté vacía, el formulario no envía.
