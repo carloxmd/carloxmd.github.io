@@ -40,10 +40,64 @@ header nav a:hover{color:var(--ink)}
 
 /* índice */
 .index{background:var(--sage)}
-.index .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:18px;font-size:15px}
-.index a{text-decoration:none;color:var(--soft)}
-.index a:hover{color:var(--ink)}
-.index strong{font-weight:600;margin-right:6px}
+.index .wrap{padding-block:22px 26px}
+.index strong{display:block;font-weight:600;font-size:15px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 40px;margin-top:14px}
+.group{padding-top:10px;border-top:1px solid light-dark(#c9d4c9,#33413a)}
+.group b{display:block;font-size:13px;font-weight:500;color:var(--acc)}
+.group ul{list-style:none;margin:6px 0 0;padding:0}
+.group li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:32px;font-size:15px}
+.index a{text-decoration:none;color:var(--ink)}
+.index a:hover{text-decoration:underline}
+.index a.wip{color:var(--soft)}
+.tag{font-size:12px;padding:1px 8px;border-radius:10px;border:1px dashed var(--soft);color:var(--soft)}
+
+/* en curso */
+.lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px clamp(28px,5vw,72px);align-items:start}
+.sec-h{margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.015em}
+.lead p{margin:8px 0 0;color:var(--soft)}
+.wip-sec{border-bottom:1px solid var(--line)}
+.wip-sec>.wrap,.aportes>.wrap{padding-block:clamp(56px,7vw,96px)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin-top:40px}
+.idea{border:1.5px dashed light-dark(#b7c2b9,#3d4b44);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.idea h3{margin:0;font-size:28px;line-height:1.1;font-weight:500;letter-spacing:-.01em}
+.idea p{margin:0;color:var(--soft)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.stages li{font-size:13px;color:var(--soft)}
+.stages li::before{content:"";display:block;height:6px;border-radius:3px;background:light-dark(#d6ddd5,#2c3732);margin-bottom:6px}
+.stages li.on{color:var(--ink);font-weight:600}
+.stages li.on::before{background:light-dark(#1f3a2e,#9fc2ad)}
+.idea a{align-self:flex-start;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+/* aportes */
+.aportes{background:var(--sage)}
+.aportes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px clamp(28px,5vw,72px);align-items:start}
+.aportes .intro p{margin:18px 0 0;color:var(--soft)}
+.aportes .intro ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid light-dark(#c9d4c9,#33413a)}
+.aportes .intro li{padding:10px 0;border-bottom:1px solid light-dark(#c9d4c9,#33413a);font-size:15px}
+.aportes .intro li b{font-weight:600}
+.form{background:var(--card);border-radius:14px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:18px;box-shadow:0 24px 50px -34px rgba(20,40,30,.5)}
+.form fieldset{border:0;margin:0;padding:0}
+.form legend,.form label{padding:0;font-size:14px;font-weight:600}
+.form label span{font-weight:400;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:22px;border:1.5px solid light-dark(#c9d4c9,#3d4b44);font-weight:500;font-size:15px;cursor:pointer}
+.chips input:checked+label{background:var(--deep);border-color:var(--deep);color:var(--onDeep)}
+.chips input:focus-visible+label{outline:2px solid var(--acc);outline-offset:3px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field select,.field input,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:light-dark(#f8f8f4,#141b18);border:1px solid light-dark(#c9d4c9,#3d4b44);border-radius:8px}
+.field select,.field input{min-height:44px;padding:0 12px}
+.field textarea{padding:12px;resize:vertical}
+.form .fine{margin:0;font-size:13px;color:var(--soft)}
+.form button{align-self:flex-start;min-height:44px;padding:0 22px;border-radius:8px;border:1.5px solid var(--deep);background:var(--deep);color:var(--onDeep);font:inherit;font-weight:500;font-size:15px;cursor:pointer}
+.form button.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.form button:disabled{opacity:.6;cursor:wait}
+.hp{display:none}
+.done{padding:32px 0;display:flex;flex-direction:column;gap:12px}
+.done div{font-size:28px;line-height:1.1;font-weight:500}
+.done p{margin:0;color:var(--soft)}
+.err{margin:0;font-size:14px;color:light-dark(#a33a2a,#f0a090)}
 
 /* aplicativos */
 .app{border-bottom:1px solid var(--line)}
@@ -80,7 +134,7 @@ footer{background:var(--deep);color:#9fb3a8;font-size:14px;border-top:1px solid 
 footer .wrap{padding-block:22px}
 
 @media (max-width:860px){
-  .hero .wrap,.app .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.app .wrap,.about .wrap,.lead,.aportes .wrap{grid-template-columns:minmax(0,1fr)}
   .app:nth-child(even) .wrap{grid-template-columns:minmax(0,1fr)}
   .app:nth-child(even) .shot{order:0}
   .shot{margin-top:0}
@@ -96,6 +150,8 @@ footer .wrap{padding-block:22px}
     <a class="brand" href="#inicio">Caja de herramientas urbano-arquitectónicas</a>
     <nav>
       <a href="#indice">Aplicativos</a>
+      <a href="#en-curso">En curso</a>
+      <a href="#aportes">Aportes</a>
       <a href="#autor">Autor</a>
       <a href="https://github.com/carloxmd" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -118,6 +174,56 @@ footer .wrap{padding-block:22px}
   </nav>
 
   <div id="aplicativos"></div>
+
+  <section class="wip-sec" id="en-curso">
+    <div class="wrap">
+      <div class="lead">
+        <h2 class="sec-h">En curso: las próximas <em>herramientas.</em></h2>
+        <p>Ideas que ya tienen forma pero todavía no se publican. Si trabajas con estos cálculos, tu experiencia puede definir qué resuelven y cómo.</p>
+      </div>
+      <div class="ideas" id="ideas"></div>
+    </div>
+  </section>
+
+  <section class="aportes" id="aportes">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="sec-h">Tu aporte mejora estas <em>herramientas.</em></h2>
+        <p>¿Encontraste un error en un cálculo, se te ocurre una función o una nueva herramienta? Escríbelo aquí y llega directo al autor.</p>
+        <ul>
+          <li><b>Idea:</b> una función o una herramienta nueva.</li>
+          <li><b>Error:</b> un resultado que no cuadra con la norma.</li>
+          <li><b>Comentario:</b> cualquier otra cosa.</li>
+        </ul>
+      </div>
+      <form class="form" id="form-aporte" novalidate>
+        <fieldset>
+            <legend>Tipo de aporte</legend>
+            <div class="chips">
+              <input type="radio" name="tipo" id="t-idea" value="Idea" checked><label for="t-idea">Idea</label>
+              <input type="radio" name="tipo" id="t-error" value="Error"><label for="t-error">Error</label>
+              <input type="radio" name="tipo" id="t-com" value="Comentario"><label for="t-com">Comentario</label>
+            </div>
+        </fieldset>
+        <div class="field">
+          <label for="ap-app">Aplicativo o idea <span>(opcional)</span></label>
+          <select id="ap-app" name="aplicativo"></select>
+        </div>
+        <div class="field">
+          <label for="ap-msg">Mensaje</label>
+          <textarea id="ap-msg" name="mensaje" rows="5" required placeholder="Por ejemplo: en la verificación de rampas vehiculares, el tramo de 15 % no considera…"></textarea>
+        </div>
+        <div class="field">
+          <label for="ap-mail">Tu correo <span>(opcional, solo para responderte)</span></label>
+          <input id="ap-mail" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
+        </div>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="fine">Tu mensaje se envía mediante un servicio de formularios y llega solo al autor. Tu correo no se publica ni se comparte, y se usa únicamente para responder este aporte.</p>
+        <p class="err" id="ap-err" role="alert" hidden></p>
+        <button type="submit" id="ap-send">Enviar aporte</button>
+      </form>
+    </div>
+  </section>
 
   <section class="about" id="autor">
     <div class="wrap">
@@ -186,18 +292,88 @@ const apps = [
   }
 ];
 
+// Ideas en desarrollo: stage = etapas cumplidas (1 Exploración … 4 Publicación).
+const ideas = [
+  { id: 'dotaciones', name: 'Calculadora de Dotaciones', kind: 'Normativa edificatoria · servicios', stage: 1,
+    desc: 'Ascensores, cuarto de basura y equipos sanitarios a partir del aforo de cada uso: vivienda, comercio, oficinas y otros.' },
+  { id: 'separaciones', name: 'Calculadora de Separaciones', kind: 'Normativa edificatoria · habitabilidad', stage: 1,
+    desc: 'Distancia mínima entre bloques o edificaciones residenciales para garantizar iluminación y ventilación natural.' }
+];
+
+// Índice por tema. Al publicar una idea, muévela de `ideas` a `apps` y su id seguirá en su grupo.
+const groups = [
+  ['Normativa urbana y edificatoria', ['calc-predio', 'rne-hhuu', 'dotaciones', 'separaciones']],
+  ['Diseño y accesibilidad', ['rne-rampas']],
+  ['Representación y cartografía', ['calculadora-escala', 'conversor-coordenadas']]
+];
+
+// Clave pública de Web3Forms (web3forms.com). Mientras esté vacía, el formulario no envía.
+const FORM_KEY = '9c8939c6-18c5-48e8-b2a8-a9e1b52867cc';
+
 const site = id => `https://carloxmd.github.io/${id}/`;
 const $ = id => document.getElementById(id);
 
 $('facts').innerHTML = [
   [apps.length, 'aplicativos en línea'],
-  ['RNE', 'y Ley 31313 como base'],
+  [ideas.length, 'en desarrollo'],
   ['Libre', 'uso y código abierto']
 ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
 
 
-$('index').innerHTML = '<strong>Aplicativos</strong>' +
-  apps.map(a => `<a href="#${a.id}">${a.name}</a>`).join('');
+const byId = id => apps.find(a => a.id === id) || ideas.find(i => i.id === id);
+$('index').innerHTML = '<strong>Aplicativos</strong><div class="groups">' +
+  groups.map(([g, ids]) => `<div class="group"><b>${g}</b><ul>${ids.map(byId).filter(Boolean).map(x =>
+    ideas.includes(x)
+      ? `<li><a class="wip" href="#en-curso">${x.name}</a><span class="tag">en curso</span></li>`
+      : `<li><a href="#${x.id}">${x.name}</a></li>`).join('')}</ul></div>`).join('') + '</div>';
+
+const etapas = ['Exploración', 'Diseño', 'Prueba', 'Publicación'];
+$('ideas').innerHTML = ideas.map(i => `
+  <article class="idea" id="idea-${i.id}">
+    <div class="kind">${i.kind}</div>
+    <h3>${i.name}</h3>
+    <p>${i.desc}</p>
+    <ol class="stages" aria-label="Etapa: ${etapas[i.stage - 1]}">${etapas.map((e, k) => `<li${k < i.stage ? ' class="on"' : ''}>${e}</li>`).join('')}</ol>
+    <a href="?aporte=${i.id}#aportes" data-aporte="${i.id}">Aportar a esta idea →</a>
+  </article>`).join('');
+
+// Formulario de aportes
+const sel = $('ap-app');
+sel.innerHTML = '<option value="">General, sin aplicativo</option>' +
+  apps.map(a => `<option value="${a.id}">${a.name}</option>`).join('') +
+  ideas.map(i => `<option value="${i.id}">${i.name} (en curso)</option>`).join('');
+const pick = id => { if (byId(id)) sel.value = id; };
+pick(new URLSearchParams(location.search).get('aporte'));
+document.querySelectorAll('[data-aporte]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); pick(a.dataset.aporte); $('aportes').scrollIntoView(); $('ap-msg').focus({ preventScroll: true });
+}));
+
+const form = $('form-aporte'), err = $('ap-err'), btn = $('ap-send');
+const showErr = t => { err.textContent = t; err.hidden = !t; };
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(form);
+  if (!String(fd.get('mensaje') || '').trim()) { showErr('Escribe tu mensaje antes de enviarlo.'); $('ap-msg').focus(); return; }
+  if (!FORM_KEY) { showErr('El formulario se activará muy pronto. Gracias por tu paciencia.'); return; }
+  showErr(''); btn.disabled = true; btn.textContent = 'Enviando…';
+  const app = byId(fd.get('aplicativo'));
+  const data = {
+    access_key: FORM_KEY, botcheck: fd.get('botcheck') ? 'on' : '',
+    subject: `Aporte (${fd.get('tipo')}) · ${app ? app.name : 'General'}`, from_name: 'Vitrina de aplicativos',
+    tipo: fd.get('tipo'), aplicativo: app ? app.name : 'General', mensaje: fd.get('mensaje')
+  };
+  if (fd.get('correo')) { data.email = fd.get('correo'); data.replyto = fd.get('correo'); }
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json();
+    if (!j.success) throw new Error();
+    form.innerHTML = '<div class="done"><div>Gracias, tu aporte <em>llegó.</em></div><p>Si dejaste tu correo, te escribiré si necesito más detalles.</p><button type="button" class="alt" id="ap-again">Enviar otro aporte</button></div>';
+    $('ap-again').addEventListener('click', () => location.reload());
+  } catch {
+    btn.disabled = false; btn.textContent = 'Enviar aporte';
+    showErr('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.');
+  }
+});
 
 $('aplicativos').innerHTML = apps.map(a => `
   <section class="app" id="${a.id}">
