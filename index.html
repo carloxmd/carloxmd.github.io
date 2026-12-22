@@ -214,11 +214,15 @@ footer .wrap{padding-block:22px}
           <textarea id="ap-msg" name="mensaje" rows="5" required placeholder="Por ejemplo: en la verificación de rampas vehiculares, el tramo de 15 % no considera…"></textarea>
         </div>
         <div class="field">
+          <label for="ap-name">Tu nombre <span>(opcional)</span></label>
+          <input id="ap-name" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido">
+        </div>
+        <div class="field">
           <label for="ap-mail">Tu correo <span>(opcional, solo para responderte)</span></label>
           <input id="ap-mail" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
         </div>
         <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="fine">Tu mensaje se envía mediante un servicio de formularios y llega solo al autor. Tu correo no se publica ni se comparte, y se usa únicamente para responder este aporte.</p>
+        <p class="fine">Tu mensaje se envía mediante un servicio de formularios y llega solo al autor. Tu nombre y tu correo no se publican ni se comparten, y se usan únicamente para responder este aporte.</p>
         <p class="err" id="ap-err" role="alert" hidden></p>
         <button type="submit" id="ap-send">Enviar aporte</button>
       </form>
@@ -362,6 +366,7 @@ form.addEventListener('submit', async e => {
     subject: `Aporte (${fd.get('tipo')}) · ${app ? app.name : 'General'}`, from_name: 'Vitrina de aplicativos',
     tipo: fd.get('tipo'), aplicativo: app ? app.name : 'General', mensaje: fd.get('mensaje')
   };
+  if (String(fd.get('nombre') || '').trim()) data.name = data.nombre = String(fd.get('nombre')).trim();
   if (fd.get('correo')) { data.email = fd.get('correo'); data.replyto = fd.get('correo'); }
   try {
     const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
