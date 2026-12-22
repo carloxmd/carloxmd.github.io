@@ -98,6 +98,26 @@ header nav a:hover{color:var(--ink)}
 .done div{font-size:28px;line-height:1.1;font-weight:500}
 .done p{margin:0;color:var(--soft)}
 .err{margin:0;font-size:14px;color:light-dark(#a33a2a,#f0a090)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400!important;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--deep);flex:none}
+.check b{font-weight:600}
+.check span span{color:var(--soft)}
+
+/* agradecimientos */
+.gw{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px) clamp(40px,5vw,56px)}
+.gracias{border-top:1px solid light-dark(#c9d4c9,#33413a);padding-top:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.gracias>b{font-weight:600}
+.persona{position:relative;display:inline-flex;align-items:baseline;gap:10px}
+.persona:not(:last-of-type)::after{content:"·";color:var(--soft)}
+.persona:has(+ .mas)::after{content:none}
+.persona button{font:inherit;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline dotted var(--soft);text-underline-offset:4px}
+.persona .tip{position:absolute;z-index:3;top:calc(100% + 4px);left:0;width:min(300px,80vw);background:var(--deep);color:var(--onDeep);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 14px 30px -18px rgba(0,0,0,.6);display:none}
+.persona .tip i{display:block;font-style:normal;font-size:12px;color:#e3a06a}
+.persona .tip b{display:block;font-weight:600;margin-top:2px}
+.persona .tip span{display:block;margin-top:2px;color:#c6d3cb}
+.persona:hover .tip,.persona:focus-within .tip,.persona.open .tip{display:block}
+.persona:hover button,.persona.open button,.persona:focus-within button{color:var(--acc)}
+.gracias .mas{color:var(--soft)}
 
 /* aplicativos */
 .app{border-bottom:1px solid var(--line)}
@@ -217,16 +237,18 @@ footer .wrap{padding-block:22px}
           <label for="ap-name">Tu nombre <span>(opcional)</span></label>
           <input id="ap-name" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido">
         </div>
+        <label class="check"><input type="checkbox" name="mencion" value="Sí"><span>Si mi aporte se implementa, pueden mencionarme como <b>N. Apellido</b> en los agradecimientos. <span>(opcional)</span></span></label>
         <div class="field">
           <label for="ap-mail">Tu correo <span>(opcional, solo para responderte)</span></label>
           <input id="ap-mail" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
         </div>
         <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="fine">Tu mensaje se envía mediante un servicio de formularios y llega solo al autor. Tu nombre y tu correo no se publican ni se comparten, y se usan únicamente para responder este aporte.</p>
+        <p class="fine">Tu mensaje se envía mediante un servicio de formularios y llega solo al autor. Tu correo nunca se publica ni se comparte, y se usa únicamente para responder este aporte. Tu nombre solo aparece, abreviado, si marcas la casilla de agradecimientos.</p>
         <p class="err" id="ap-err" role="alert" hidden></p>
         <button type="submit" id="ap-send">Enviar aporte</button>
       </form>
     </div>
+    <div class="gw" id="gracias-wrap" hidden><div class="gracias" id="gracias"></div></div>
   </section>
 
   <section class="about" id="autor">
@@ -311,6 +333,12 @@ const groups = [
   ['Representación y cartografía', ['calculadora-escala', 'conversor-coordenadas']]
 ];
 
+// Agradecimientos: solo personas que marcaron la casilla de mención y cuyo aporte se implementó.
+// Formato: { nombre: 'M. Quispe', tipo: 'Idea' | 'Error', fecha: 'dic 2026', app: 'rne-rampas', texto: 'Frase breve.' }
+// `anonimos` suma los aportes implementados sin permiso de mención. Si todo está vacío, el bloque no se muestra.
+const gracias = [];
+const anonimos = 0;
+
 // Clave pública de Web3Forms (web3forms.com). Mientras esté vacía, el formulario no envía.
 const FORM_KEY = '9c8939c6-18c5-48e8-b2a8-a9e1b52867cc';
 
@@ -330,6 +358,25 @@ $('index').innerHTML = '<strong>Aplicativos</strong><div class="groups">' +
     ideas.includes(x)
       ? `<li><a class="wip" href="#en-curso">${x.name}</a><span class="tag">en curso</span></li>`
       : `<li><a href="#${x.id}">${x.name}</a></li>`).join('')}</ul></div>`).join('') + '</div>';
+
+// Agradecimientos
+if (gracias.length || anonimos) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('gracias').innerHTML = '<b>Gracias a</b>' + gracias.map((g, k) => {
+    const app = byId(g.app);
+    return `<span class="persona"><button type="button" aria-expanded="false" aria-describedby="tip-${k}">${esc(g.nombre)}</button><span class="tip" role="tooltip" id="tip-${k}"><i>${esc(g.tipo)} · ${esc(g.fecha)}</i><b>${esc(app ? app.name : g.app)}</b><span>${esc(g.texto)}</span></span></span>`;
+  }).join('') + (anonimos ? `<span class="mas">${gracias.length ? 'y ' : ''}${anonimos} ${anonimos === 1 ? 'aporte anónimo' : 'aportes anónimos'}${gracias.length ? ' más' : ''}.</span>` : '');
+  $('gracias-wrap').hidden = false;
+  const close = () => document.querySelectorAll('.persona.open').forEach(p => { p.classList.remove('open'); p.firstChild.setAttribute('aria-expanded', 'false'); });
+  $('gracias').addEventListener('click', e => {
+    const b = e.target.closest('.persona button'); if (!b) return;
+    const p = b.parentElement, was = p.classList.contains('open');
+    close(); if (!was) { p.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    e.stopPropagation();
+  });
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
 
 const etapas = ['Exploración', 'Diseño', 'Prueba', 'Publicación'];
 $('ideas').innerHTML = ideas.map(i => `
@@ -366,6 +413,7 @@ form.addEventListener('submit', async e => {
     subject: `Aporte (${fd.get('tipo')}) · ${app ? app.name : 'General'}`, from_name: 'Vitrina de aplicativos',
     tipo: fd.get('tipo'), aplicativo: app ? app.name : 'General', mensaje: fd.get('mensaje')
   };
+  data.mencion = fd.get('mencion') ? 'Sí, acepta aparecer en agradecimientos' : 'No';
   if (String(fd.get('nombre') || '').trim()) data.name = data.nombre = String(fd.get('nombre')).trim();
   if (fd.get('correo')) { data.email = fd.get('correo'); data.replyto = fd.get('correo'); }
   try {
