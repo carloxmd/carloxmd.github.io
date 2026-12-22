@@ -364,7 +364,7 @@ $('index').innerHTML = '<strong>Aplicativos</strong><div class="groups">' +
 // Agradecimientos
 if (gracias.length || anonimos) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('gracias').innerHTML = '<b>Gracias a</b>' + gracias.map((g, k) => {
+  $('gracias').innerHTML = '<b>Agradecemos sus aportes a:</b>' + gracias.map((g, k) => {
     const app = byId(g.app);
     return `<span class="persona"><button type="button" aria-expanded="false" aria-describedby="tip-${k}">${esc(g.nombre)}</button><span class="tip" role="tooltip" id="tip-${k}"><i>${esc(g.tipo)} · ${esc(g.fecha)}</i><b>${esc(app ? app.name : g.app)}</b><span>${esc(g.texto)}</span></span></span>`;
   }).join('') + (anonimos ? `<span class="mas">${gracias.length ? 'y ' : ''}${anonimos} ${anonimos === 1 ? 'aporte anónimo' : 'aportes anónimos'}${gracias.length ? ' más' : ''}.</span>` : '');
