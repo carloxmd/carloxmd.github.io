@@ -170,7 +170,7 @@ footer .wrap{padding-block:22px}
     <a class="brand" href="#inicio">Caja de herramientas urbano-arquitectónicas</a>
     <nav>
       <a href="#indice">Aplicativos</a>
-      <a href="#en-curso">En curso</a>
+      <a href="#en-curso" data-en-curso>En curso</a>
       <a href="#aportes">Aportes</a>
       <a href="#autor">Autor</a>
       <a href="https://github.com/carloxmd" target="_blank" rel="noopener">GitHub ↗</a>
@@ -195,7 +195,7 @@ footer .wrap{padding-block:22px}
 
   <div id="aplicativos"></div>
 
-  <section class="wip-sec" id="en-curso">
+  <section class="wip-sec" id="en-curso" data-en-curso>
     <div class="wrap">
       <div class="lead">
         <h2 class="sec-h">En curso: las próximas <em>herramientas.</em></h2>
@@ -319,12 +319,17 @@ const apps = [
 ];
 
 // Ideas en desarrollo: stage = etapas cumplidas (1 Exploración … 4 Publicación).
-const ideas = [
+// Sección «En curso». Ponlo en true para volver a mostrarla (encabezado, portada, índice y formulario).
+const MOSTRAR_EN_CURSO = false;
+
+const todasLasIdeas = [
   { id: 'dotaciones', name: 'Calculadora de Dotaciones', kind: 'Normativa edificatoria · servicios', stage: 1,
     desc: 'Ascensores, cuarto de basura y equipos sanitarios a partir del aforo de cada uso: vivienda, comercio, oficinas y otros.' },
   { id: 'separaciones', name: 'Calculadora de Separaciones', kind: 'Normativa edificatoria · habitabilidad', stage: 1,
     desc: 'Distancia mínima entre bloques o edificaciones residenciales para garantizar iluminación y ventilación natural.' }
 ];
+const ideas = MOSTRAR_EN_CURSO ? todasLasIdeas : [];
+if (!MOSTRAR_EN_CURSO) document.querySelectorAll('[data-en-curso]').forEach(el => el.remove());
 
 // Índice por tema. Al publicar una idea, muévela de `ideas` a `apps` y su id seguirá en su grupo.
 const groups = [
@@ -349,7 +354,7 @@ const $ = id => document.getElementById(id);
 
 $('facts').innerHTML = [
   [apps.length, 'aplicativos en línea'],
-  [ideas.length, 'en desarrollo'],
+  ...(ideas.length ? [[ideas.length, 'en desarrollo']] : []),
   ['Libre', 'uso y código abierto']
 ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
 
@@ -381,7 +386,7 @@ if (gracias.length || anonimos) {
 }
 
 const etapas = ['Exploración', 'Diseño', 'Prueba', 'Publicación'];
-$('ideas').innerHTML = ideas.map(i => `
+if ($('ideas')) $('ideas').innerHTML = ideas.map(i => `
   <article class="idea" id="idea-${i.id}">
     <div class="kind">${i.kind}</div>
     <h3>${i.name}</h3>
